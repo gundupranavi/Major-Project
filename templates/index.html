@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Powered Cybersecurity Threat Intelligence Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* 🌌 BACKGROUND ANIMATION */
+body {
+    background: radial-gradient(circle at center, #0f2027, #203a43, #000);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* MOVING GRID EFFECT */
+body::before {
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background-image: linear-gradient(#00c6ff22 1px, transparent 1px),
+                      linear-gradient(90deg, #00c6ff22 1px, transparent 1px);
+    background-size:50px 50px;
+    animation: moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid {
+    from { transform:translate(0,0); }
+    to { transform:translate(-50px,-50px); }
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+}
+
+.logo {
+    font-weight:600;
+    color:#00c6ff;
+}
+
+nav a {
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+nav a:hover { color:#00c6ff; }
+
+/* HERO */
+.hero {
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1 {
+    font-size:42px;
+}
+
+/* ✨ TYPING ANIMATION */
+.typing {
+    color:#00c6ff;
+    border-right:2px solid #00c6ff;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation: typing 4s steps(30,end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+    from { width:0; }
+    to { width:100%; }
+}
+
+@keyframes blink {
+    50% { border-color:transparent; }
+}
+
+.hero p {
+    margin-top:15px;
+    color:#ccc;
+}
+
+/* BUTTON */
+.btn {
+    margin-top:20px;
+    padding:12px 25px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:#fff;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.btn:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+/* FEATURES */
+.features {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:40px;
+    gap:20px;
+}
+
+/* CARD ANIMATION */
+.feature-box {
+    width:250px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    transform:translateY(50px);
+    opacity:0;
+    animation: fadeUp 1s forwards;
+}
+
+.feature-box:nth-child(1){ animation-delay:0.2s; }
+.feature-box:nth-child(2){ animation-delay:0.4s; }
+.feature-box:nth-child(3){ animation-delay:0.6s; }
+.feature-box:nth-child(4){ animation-delay:0.8s; }
+
+@keyframes fadeUp {
+    to {
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+.feature-box:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+.feature-box h3 {
+    color:#00c6ff;
+}
+
+/* FLOATING GLOW ORBS */
+.orb {
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.4;
+    animation: float 10s infinite alternate;
+}
+
+.orb1 {
+    width:200px;
+    height:200px;
+    background:#00c6ff;
+    top:20%;
+    left:10%;
+}
+
+.orb2 {
+    width:150px;
+    height:150px;
+    background:#ff416c;
+    bottom:10%;
+    right:10%;
+}
+
+@keyframes float {
+    from { transform:translateY(0); }
+    to { transform:translateY(-50px); }
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- GLOW EFFECT -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+    <div class="logo">🔐 Cyber AI</div>
+    <nav>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/admin_login">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>AI Powered Cybersecurity Threat Intelligence Analysis</h1>
+
+    <h2 class="typing">Analyzing Threats... Detecting Attacks... Securing Systems...</h2>
+
+    <p>Detect, Analyze, and Prevent Cyber Threats in Real-Time</p>
+
+    <a href="/login" class="btn">🚀 Get Started</a>
+</section>
+
+<section class="features">
+    <div class="feature-box">
+        <h3>🤖 AI Detection</h3>
+        <p>Identify unknown cyber threats using ML</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>📡 Real-Time Monitoring</h3>
+        <p>Continuous network tracking</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>📊 Threat Analysis</h3>
+        <p>Predict future cyber risks</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>🚨 Instant Alerts</h3>
+        <p>Immediate risk notifications</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 AI Cybersecurity Project
+</footer>
+
+</body>
+</html>

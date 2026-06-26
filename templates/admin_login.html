@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - Cyber AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* 🌌 BACKGROUND */
+body {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at center,#0f2027,#203a43,#000);
+    overflow:hidden;
+    color:#fff;
+}
+
+/* GRID ANIMATION */
+body::before {
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+        linear-gradient(#00c6ff22 1px, transparent 1px),
+        linear-gradient(90deg,#00c6ff22 1px, transparent 1px);
+    background-size:50px 50px;
+    animation: moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid {
+    from {transform:translate(0,0);}
+    to {transform:translate(-50px,-50px);}
+}
+
+/* 🔷 TOP BAR */
+.top-bar {
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+}
+
+/* HOME BUTTON */
+.home-btn {
+    padding:8px 16px;
+    border-radius:20px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.home-btn:hover {
+    transform:scale(1.05);
+}
+
+/* LOGIN CARD */
+.login-container {
+    position:relative;
+    width:360px;
+    padding:35px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.login-container h2 {
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+/* INPUT BOX */
+.input-box {
+    margin:12px 0;
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    display:flex;
+    align-items:center;
+    transition:0.3s;
+}
+
+.input-box input {
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:#fff;
+}
+
+.input-box:focus-within {
+    box-shadow:0 0 10px #00c6ff;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+/* FOOT TEXT */
+.login-container p {
+    margin-top:15px;
+    font-size:13px;
+    color:#ccc;
+}
+
+/* GLOW ORBS */
+.orb {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.3;
+    animation:float 10s infinite alternate;
+}
+
+.orb1 {
+    width:200px;
+    height:200px;
+    background:#00c6ff;
+    top:10%;
+    left:10%;
+}
+
+.orb2 {
+    width:150px;
+    height:150px;
+    background:#ff416c;
+    bottom:10%;
+    right:10%;
+}
+
+@keyframes float {
+    from {transform:translateY(0);}
+    to {transform:translateY(-50px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🌟 BACKGROUND EFFECT -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- 🔷 TOP BAR -->
+<div class="top-bar">
+    <div>🔐 Cyber AI Admin</div>
+    <a href="{{ url_for('index') }}" class="home-btn">🏠 Home</a>
+</div>
+
+<!-- LOGIN CARD -->
+<div class="login-container">
+    <h2>Admin Login</h2>
+
+    <form method="POST" action="/admin_login">
+
+        <div class="input-box">
+            <input type="text" name="username" placeholder="Admin Username" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">🚀 Login</button>
+    </form>
+
+    <p>Only authorized admin can access</p>
+</div>
+
+</body>
+</html>

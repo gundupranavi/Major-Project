@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Threat Reports</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0b1f3a;
+            color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: linear-gradient(to bottom, #08152b, #0f2a52);
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00c6ff;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e4a8b;
+            padding-left: 25px;
+        }
+
+        .active {
+            background: #123a63;
+            border-left: 4px solid #00c6ff;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 230px;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(to right, #123a63, #1e4a8b);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Table */
+        .table-section {
+            margin-top: 30px;
+            background: #123a63;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        th {
+            background: #08152b;
+        }
+
+        tr:nth-child(even) {
+            background: #123a73;
+        }
+
+        tr:hover {
+            background: #1e4a8b;
+        }
+
+        /* Buttons */
+        .delete-btn {
+            padding: 6px 12px;
+            background: red;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logout a {
+            color: #00c6ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('viewusers') }}">Users</a>
+    <a href="{{ url_for('view_threats') }}" class="active">Threat Reports</a>
+
+    <div class="logout">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="header">
+        <h1>Threat Reports 🚨</h1>
+        <p>AI Detected Cybersecurity Threats</p>
+    </div>
+
+    <!-- Threat Table -->
+    <div class="table-section">
+        <h2>Detected Threats</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for threat in threats %}
+            <tr>
+                <td>{{ threat[0] }}</td>
+                <td>{{ threat[1] }}</td>
+                <td>{{ threat[2] }}</td>
+                <td>{{ threat[3] }}</td>
+                <td>
+                    <a class="delete-btn" href="{{ url_for('delete_threat', id=threat[0]) }}">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

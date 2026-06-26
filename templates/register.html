@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - AI Cybersecurity</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* 🌌 BACKGROUND */
+body {
+    height:100vh;
+    background: url("{{ url_for('static', filename='image/staticbg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color:white;
+}
+
+/* OVERLAY */
+body::before {
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: linear-gradient(rgba(11,31,58,0.7), rgba(0,0,0,0.85));
+    z-index:-1;
+}
+
+/* HOME BUTTON */
+.home-btn {
+    position:fixed;
+    top:20px;
+    right:25px;
+    padding:8px 16px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+}
+
+/* CENTER */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* BOX */
+.register-box {
+    width:350px;
+    padding:30px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 25px rgba(0,198,255,0.3);
+}
+
+/* INPUT */
+.input-box {
+    margin-bottom:15px;
+}
+
+.input-box input {
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    outline:none;
+}
+
+.input-box input:focus {
+    box-shadow:0 0 8px #00c6ff;
+}
+
+/* PASSWORD ICON */
+.password-field {
+    position:relative;
+}
+
+.toggle {
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+}
+
+/* ERROR */
+.error {
+    color:#ff4d4d;
+    font-size:12px;
+    display:none;
+}
+
+/* BUTTON */
+.btn {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* LINKS */
+.extra {
+    text-align:center;
+    margin-top:12px;
+}
+
+.extra a {
+    color:#00c6ff;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="{{ url_for('index') }}">
+    <button class="home-btn">🏠 Home</button>
+</a>
+
+<div class="container">
+<div class="register-box">
+
+<h2 style="text-align:center;">🧠 Create Account</h2>
+
+<form method="POST" id="form">
+
+<div class="input-box">
+<label>Full Name</label>
+<input type="text" id="fullname" name="fullname" required>
+<p class="error" id="nameError">❌ Enter valid name (only letters, min 3 chars)</p>
+</div>
+
+<div class="input-box">
+<label>Email</label>
+<input type="email" id="email" name="email" required>
+<p class="error" id="emailError">❌ Enter valid email</p>
+</div>
+
+<div class="input-box password-field">
+<label>Password</label>
+<input type="password" id="pwd" name="password" required>
+<span class="toggle" onclick="togglePwd()">👁</span>
+<p class="error" id="pwdError">
+❌ Min 8 chars, include A-Z, a-z, number & symbol
+</p>
+</div>
+
+<div class="input-box password-field">
+<label>Confirm Password</label>
+<input type="password" id="cpwd" name="confirm_password" required>
+<p class="error" id="cpwdError">❌ Passwords do not match</p>
+</div>
+
+<button class="btn">🚀 Register</button>
+
+</form>
+
+<div class="extra">
+<a href="{{ url_for('login') }}">Already have an account? Login</a>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// SHOW/HIDE PASSWORD
+function togglePwd() {
+    let p = document.getElementById("pwd");
+    p.type = (p.type === "password") ? "text" : "password";
+}
+
+// VALIDATION FUNCTIONS
+function validateName() {
+    let name = document.getElementById("fullname").value;
+    let regex = /^[A-Za-z ]{3,}$/;
+    let error = document.getElementById("nameError");
+
+    if (!regex.test(name)) {
+        error.style.display = "block";
+        return false;
+    }
+    error.style.display = "none";
+    return true;
+}
+
+function validateEmail() {
+    let email = document.getElementById("email").value;
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let error = document.getElementById("emailError");
+
+    if (!regex.test(email)) {
+        error.style.display = "block";
+        return false;
+    }
+    error.style.display = "none";
+    return true;
+}
+
+function validatePassword() {
+    let pwd = document.getElementById("pwd").value;
+    let regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    let error = document.getElementById("pwdError");
+
+    if (!regex.test(pwd)) {
+        error.style.display = "block";
+        return false;
+    }
+    error.style.display = "none";
+    return true;
+}
+
+function validateConfirmPassword() {
+    let pwd = document.getElementById("pwd").value;
+    let cpwd = document.getElementById("cpwd").value;
+    let error = document.getElementById("cpwdError");
+
+    if (pwd !== cpwd) {
+        error.style.display = "block";
+        return false;
+    }
+    error.style.display = "none";
+    return true;
+}
+
+// REAL-TIME VALIDATION
+document.getElementById("fullname").addEventListener("input", validateName);
+document.getElementById("email").addEventListener("input", validateEmail);
+document.getElementById("pwd").addEventListener("input", validatePassword);
+document.getElementById("cpwd").addEventListener("input", validateConfirmPassword);
+
+// FORM SUBMIT CHECK
+document.getElementById("form").addEventListener("submit", function(e) {
+
+    let valid =
+        validateName() &&
+        validateEmail() &&
+        validatePassword() &&
+        validateConfirmPassword();
+
+    if (!valid) {
+        e.preventDefault();
+    }
+});
+
+</script>
+
+</body>
+</html>
